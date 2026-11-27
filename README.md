@@ -19,22 +19,23 @@ live integration testing so far has used Salesforce as the remote server.
 |---|---|
 | Package type | Second-generation managed package |
 | Namespace | `oauth` |
-| Current provider beta | `0.1.0-2` |
+| Current released version | `0.1.0-2` |
 | Provider installation ID | `04tP3000002ME9dIAG` |
 | Package ID | `0HoP3000000028HKAQ` |
 | Salesforce API version | `68.0` |
 | License | [MIT](LICENSE) |
 
 Install the required dependencies in the order below, then install the provider.
-Choose the link for your target org. The provider is currently a **beta**; the next
-build and acceptance checks are tracked in [the testing checklist](docs/TESTING.md).
+Choose the link for your target org. Provider version **0.1.0-2 is released**,
+promoted from beta on 27 November 2026. Recorded test evidence and remaining
+follow-ups are tracked in [the testing checklist](docs/TESTING.md).
 
 | Package | Version | Production / Developer Edition | Sandbox |
 |---|---|---|---|
 | Apex Unit Test Util v2 (required) | 2.9.0-1 | [Install](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002MBWjIAO) | [Install](https://test.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002MBWjIAO) |
 | OAuth DPoP Util (required) | 0.1.0-3 | [Install](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002MBTVIA4) | [Install](https://test.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002MBTVIA4) |
 | REST Util (required) | 0.16.0-1 | [Install](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002MEWDIA4) | [Install](https://test.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002MEWDIA4) |
-| **JWT Bearer DPoP Auth Provider** | **0.1.0-2 beta** | [Install](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002ME9dIAG) | [Install](https://test.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002ME9dIAG) |
+| **JWT Bearer DPoP Auth Provider** | **0.1.0-2** | [Install](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002ME9dIAG) | [Install](https://test.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002ME9dIAG) |
 | Auth Provider Util v2 (optional) | 0.13.0-1 | [Install](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002MGGHIA4) | [Install](https://test.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002MGGHIA4) |
 | SOAP Util (optional provisioning) | 0.6.0-1 | [Install](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002MGbFIAW) | [Install](https://test.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002MGbFIAW) |
 
@@ -211,14 +212,14 @@ namespace used by this project's scratch-org development configuration.
 
 This repository is the new provider/schema, not an in-place rename of the old
 Salesforce-specific managed package. Use a fresh scratch org for development.
-The provider package is configured as `0.1.0.NEXT`; beta versions exist, but no
-released installation ID is currently supplied here.
+The released provider version is `0.1.0-2`; use the installation links above.
+The source project retains `0.1.0.NEXT` for subsequent package builds.
 
 ### 1. Run the current scratch-org installation template
 
 The current `scripts/01_full_test_install.bat` is a complete development
 installation template. It creates and selects a scratch org, installs dependencies
-and the pinned provider beta, assigns its listed permissions, installs SOAP Util,
+and the pinned provider release, assigns its listed permissions, installs SOAP Util,
 runs provisioning and opens the org. Run it from the **scripts directory**:
 
 ```powershell
@@ -227,9 +228,9 @@ Set-Location scripts
 ```
 
 Review its fixed org alias, Dev Hub/default CLI configuration and package IDs before
-running. It currently installs provider beta `0.1.0-2` (`04tP3000002ME9dIAG`).
-After building the next beta against the new dependencies, update that pinned ID
-before using the template to acceptance-test the new artifact. The script does not
+running. It currently installs provider release `0.1.0-2` (`04tP3000002ME9dIAG`).
+For future versions, update that pinned ID before using the template to
+acceptance-test the new artifact. The script does not
 accept a target-org or `with-util` argument; it uses the default org it selects.
 It also does not stop after every failed command, so inspect each installation and
 provisioning result. Return to the repository root for the other commands below.
@@ -249,8 +250,8 @@ are for setup/administration rather than a substitute for scoped runtime grants.
 
 REST Util 0.16 can publish returned resource nonces asynchronously. Script 24
 demonstrates its nonce context and retention configuration. The owner confirmed
-acceptance testing with this dependency on 27 November 2026; the next provider beta
-still needs to be built and tested as an installed artifact.
+acceptance testing with this dependency on 27 November 2026 and subsequently
+confirmed promotion of provider version `0.1.0-2` to released status.
 The OAuth DPoP Util **post-install handler initializes nonce storage and schedules
 cleanup automatically**. Script 18 is a manual recovery/diagnostic tool, not a
 normal installation step. If authentication reports `NONCE_SETUP_REQUIRED(oauth)`,

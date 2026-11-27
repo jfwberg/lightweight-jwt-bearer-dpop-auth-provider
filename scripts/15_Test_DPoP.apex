@@ -1,0 +1,15 @@
+String proof = 'eyJqd2siOnsiZSI6IkFRQUIiLCJuIjoidTBQbXI4OG1Vdk1FTHdBZEwzclY1bHpTbF9QdmduaUNWZ2lvTzVBbTYzX25VUlFDX0hlYXhxOTVkb2ZjT1RCTllyWHJQdUtqS0QzalJQcy1NR0JZaFNrUHk2cUh4WXFyV2IyZXZqWkdfMURHdWpKZjJtX29ITklDMmdHWVc5am9uQ01HeEJqNTVuMWIzd21hNWJYNDFiMUk1UWV2NjQtMEExY1FMU2UtNGJGQlhraVpEWS1NSXZ2UFVCdjlFUFZvWFZ1VUdyQWg4WUpoRXJVbHhsRGpYdEFGUHh0d3lRN3hJcTRTSG5QNjhTRmlKdi10U0JTUWRNemwwRXdzUWR5b2pRQm0xVTNyZ2JDZTA0cFNEaEJhUGYtVnNueXdScE9PaUdQSExmQ1ZuS2gyREo5X0ZaQXNLeW9XajFHd2dMaXlOZzdkTmR5b3d1d3JVUVZnMjFEOVZ3Iiwia3R5IjoiUlNBIn0sImFsZyI6IlJTMjU2IiwidHlwIjoiZHBvcCtqd3QifQ.eyAgImh0dSI6Imh0dHBzOi8vcHJvZC5waW5lYXBwbGUudG9vbHMvYXBpL2VjaG8iLCJodG0iOiJHRVQiLCJpYXQiOjE3OTU1MzcxOTAsImp0aSI6IjA4NDk2OGJmZGFhYjkyMjE0NzUzYzhlZGNjYWZhZWMwIiwiYXRoIjoieHlFZG1WQzZDZWE0SFozU1JLeHJIU1ZMQjhmc0Zib0lkempMNVo5XzZsayIgfQ.XMNnrFWp4VCv2OJcXta6MjwYfWaLxQ8nO7QuYVAtNnijLtlstnnIeqmLh1_pmCNYlw0IlVAq5CqBAZYnRzrAEfR3sL0-CY0CPht2-nwiXDp_K77-mOaBs4zmIDQnpCOrkR2lDQfDM_JahpCXmBXg-rPhwTJmtX8g7cYK5SPHTjpd0dlv7m9XA1_IBLYrwIsQQ4HxfGWJoNJnxhgPOBzH5vQrsjL7QCP9Q7m8CClH_t0zdPvBNFzxDYJrkNmIPNKOHDAn6Ji_IrqT0UHibd4-r9z_jaHHOOTqd0b3_qFxLL2MhTbSDmIECz4ghr19w_T2BooB0rZM58m4wkLMSLCmQg';
+String certificateName = 'smallCert'; // Replace with its unique name
+
+List<String> parts = proof.split('\\.');
+Assert.areEqual(3, parts.size(), 'Expected three JWT segments');
+
+Boolean valid = Crypto.verify(
+    'RSA-SHA256',
+    Blob.valueOf(parts[0] + '.' + parts[1]),
+    oauth.DPoPEncoding.decode(parts[2]),
+    certificateName
+);
+
+System.debug('DPoP signature valid: ' + valid);
+Assert.isTrue(valid, 'DPoP signature verification failed');

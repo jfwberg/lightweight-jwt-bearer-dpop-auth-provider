@@ -1,0 +1,35 @@
+{
+  "packageDirectories": [
+    {
+      "versionName": "v68.0 - 0.1",
+      "versionNumber": "0.1.0.NEXT",
+      "path": "force-app/package",
+      "default": true,
+      "package": "Lightweight - JWT Bearer DPoP Auth Provider",
+      "versionDescription": "A generic JWT Bearer Auth Provider for Named Credentials, with optional DPoP support.",
+      "dependencies": [
+        {
+          "package": "Lightweight - Apex Unit Test Util v2@2.9.0-1"
+        },
+        {
+          "package": "Lightweight - OAuth DPoP Util@0.1.0-3"
+        },
+        {
+          "package": "Lightweight - REST Util@0.16.0-1"
+        }
+      ]
+    }
+  ],
+  "name": "lightweight-jwt-bearer-dpop-auth-provider",
+  "namespace": "oauth",
+  "sfdcLoginUrl": "https://login.salesforce.com",
+  "sourceApiVersion": "68.0",
+  "packageAliases": {
+    "Lightweight - Apex Unit Test Util v2@2.9.0-1": "04tP3000002MBWjIAO",
+    "Lightweight - OAuth DPoP Util@0.1.0-3": "04tP3000002MBTVIA4",
+    "Lightweight - REST Util@0.16.0-1": "04tP3000002MEWDIA4",
+    "Lightweight - JWT Bearer DPoP Auth Provider": "0HoP3000000028HKAQ",
+    "Lightweight - JWT Bearer DPoP Auth Provider@0.1.0-1": "04tP3000002MDVJIA4",
+    "Lightweight - JWT Bearer DPoP Auth Provider@0.1.0-2": "04tP3000002ME9dIAG"
+  }
+}

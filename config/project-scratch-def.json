@@ -1,0 +1,31 @@
+{
+	"orgName": "Lightweight - JWT Bearer DPoP Auth Provider - Scratch Org",
+	"edition": "Developer",
+	"features": [
+		"EnableSetPasswordInApi"
+	],
+	"language": "en_US",
+	"country": "GB",
+	"settings": {
+		"lightningExperienceSettings": {
+			"enableS1DesktopEnabled": true
+		},
+		"mobileSettings": {
+			"enableS1EncryptedStoragePref2": false
+		},
+		"securitySettings": {
+			"canUsersGrantLoginAccess": false,
+			"enableAdminLoginAsAnyUser": false,
+			"sessionSettings": {
+				"sessionTimeout": "TwentyFourHours"
+			},
+			"passwordPolicies": {
+				"expiration": "Never",
+				"historyRestriction": "0"
+			},
+			"singleSignOnSettings": {
+				"enableSamlLogin": true
+			}
+		}	
+	}
+}

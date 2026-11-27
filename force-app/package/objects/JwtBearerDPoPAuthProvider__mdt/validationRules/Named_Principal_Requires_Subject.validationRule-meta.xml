@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Named_Principal_Requires_Subject</fullName>
+    <active>true</active>
+    <description>Per-user mode obtains the subject from the optional mapping utility.</description>
+    <errorConditionFormula>AND(NOT(Enable_Per_User_Mode__c), ISBLANK(TRIM(JWT_Subject__c)))</errorConditionFormula>
+    <errorMessage>JWT Subject is required when per-user mode is disabled.</errorMessage>
+</ValidationRule>

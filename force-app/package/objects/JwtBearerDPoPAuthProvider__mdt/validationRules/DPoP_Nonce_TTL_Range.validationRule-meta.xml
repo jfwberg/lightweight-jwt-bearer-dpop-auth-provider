@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DPoP_Nonce_TTL_Range</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(Enable_DPoP__c, NOT(ISBLANK(DPoP_Nonce_TTL_Seconds__c)), OR(DPoP_Nonce_TTL_Seconds__c &lt; 1, DPoP_Nonce_TTL_Seconds__c &gt; 86400))</errorConditionFormula>
+    <errorMessage>DPoP Nonce TTL Seconds must be between 1 and 86400.</errorMessage>
+</ValidationRule>

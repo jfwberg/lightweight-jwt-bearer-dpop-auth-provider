@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>JWT Bearer DPoP Auth Provider</label>
+    <pluralLabel>JWT Bearer DPoP Auth Providers</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>

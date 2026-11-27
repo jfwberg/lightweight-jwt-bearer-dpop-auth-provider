@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>JWT_Subject__c</fullName>
+    <description>Exact sub claim for named principal mode. Per-user mode uses the optional user mapping instead.</description>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <inlineHelpText>Exact sub claim for named principal mode. Per-user mode uses the optional user mapping instead.</inlineHelpText>
+    <label>JWT Subject</label>
+    <length>255</length>
+    <required>false</required>
+    <type>Text</type>
+</CustomField>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DPoP_Nonce_TTL_Seconds__c</fullName>
+    <defaultValue>300</defaultValue>
+    <description>Local nonce retention in seconds, from 1 to 86400. This is not a server-issued expiry.</description>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>DPoP Nonce TTL Seconds</label>
+    <precision>5</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <type>Number</type>
+</CustomField>

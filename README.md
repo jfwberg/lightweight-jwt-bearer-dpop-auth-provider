@@ -30,14 +30,14 @@ Choose the link for your target org. Provider version **0.1.0-2 is released**,
 promoted from beta on 27 November 2026. Recorded test evidence and remaining
 follow-ups are tracked in [the testing checklist](docs/TESTING.md).
 
-| Package | Version | Production / Developer Edition | Sandbox |
-|---|---|---|---|
-| Apex Unit Test Util v2 (required) | 2.9.0-1 | [Install](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002MBWjIAO) | [Install](https://test.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002MBWjIAO) |
-| OAuth DPoP Util (required) | 0.1.0-3 | [Install](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002MBTVIA4) | [Install](https://test.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002MBTVIA4) |
-| REST Util (required) | 0.16.0-1 | [Install](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002MEWDIA4) | [Install](https://test.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002MEWDIA4) |
-| **JWT Bearer DPoP Auth Provider** | **0.1.0-2** | [Install](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002ME9dIAG) | [Install](https://test.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002ME9dIAG) |
-| Auth Provider Util v2 (optional) | 0.13.0-1 | [Install](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002MGGHIA4) | [Install](https://test.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002MGGHIA4) |
-| SOAP Util (optional provisioning) | 0.6.0-1 | [Install](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002MGbFIAW) | [Install](https://test.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002MGbFIAW) |
+| Package | Version | Production | Sandbox | GitHub |
+|---|---|---|---|---|
+| Apex Unit Test Util v2 (required) | 2.9.0-1 | [Install](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002MBWjIAO) | [Install](https://test.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002MBWjIAO) | [Repository](https://github.com/jfwberg/lightweight-apex-unit-test-util-v2) |
+| OAuth DPoP Util (required) | 0.1.0-3 | [Install](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002MBTVIA4) | [Install](https://test.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002MBTVIA4) | [Repository](https://github.com/jfwberg/lightweight-oauth-dpop-util) |
+| REST Util (required) | 0.16.0-1 | [Install](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002MEWDIA4) | [Install](https://test.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002MEWDIA4) | [Repository](https://github.com/jfwberg/lightweight-rest-util) |
+| **JWT Bearer DPoP Auth Provider** | **0.1.0-2** | [Install](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002ME9dIAG) | [Install](https://test.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002ME9dIAG) | [Repository](https://github.com/jfwberg/lightweight-jwt-bearer-dpop-auth-provider) |
+| Auth Provider Util v2 (optional) | 0.13.0-1 | [Install](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002MGGHIA4) | [Install](https://test.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002MGGHIA4) | [Repository](https://github.com/jfwberg/lightweight-auth-provider-util) |
+| SOAP Util (optional provisioning) | 0.6.0-1 | [Install](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002MGbFIAW) | [Install](https://test.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002MGbFIAW) | [Repository](https://github.com/jfwberg/lightweight-soap-util) |
 
 Package installation is followed by permission assignment, credential configuration
 and authentication. See [Installation](#installation) for the setup steps and the

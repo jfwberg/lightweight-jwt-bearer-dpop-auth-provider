@@ -13,6 +13,37 @@ integrations that require JWT access tokens are outside its supported scope.
 The endpoint and assertion claims are configurable for other authorization servers;
 live integration testing so far has used Salesforce as the remote server.
 
+## Package information and installation links
+
+| Package detail | Value |
+|---|---|
+| Package type | Second-generation managed package |
+| Namespace | `oauth` |
+| Current provider beta | `0.1.0-2` |
+| Provider installation ID | `04tP3000002ME9dIAG` |
+| Package ID | `0HoP3000000028HKAQ` |
+| Salesforce API version | `68.0` |
+| License | [MIT](LICENSE) |
+
+Install the required dependencies in the order below, then install the provider.
+Choose the link for your target org. The provider is currently a **beta**; the next
+build and acceptance checks are tracked in [the testing checklist](docs/TESTING.md).
+
+| Package | Version | Production / Developer Edition | Sandbox |
+|---|---|---|---|
+| Apex Unit Test Util v2 (required) | 2.9.0-1 | [Install](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002MBWjIAO) | [Install](https://test.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002MBWjIAO) |
+| OAuth DPoP Util (required) | 0.1.0-3 | [Install](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002MBTVIA4) | [Install](https://test.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002MBTVIA4) |
+| REST Util (required) | 0.16.0-1 | [Install](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002MEWDIA4) | [Install](https://test.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002MEWDIA4) |
+| **JWT Bearer DPoP Auth Provider** | **0.1.0-2 beta** | [Install](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002ME9dIAG) | [Install](https://test.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002ME9dIAG) |
+| Auth Provider Util v2 (optional) | 0.13.0-1 | [Install](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002MGGHIA4) | [Install](https://test.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002MGGHIA4) |
+| SOAP Util (optional provisioning) | 0.6.0-1 | [Install](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002MGbFIAW) | [Install](https://test.salesforce.com/packaging/installPackage.apexp?p0=04tP3000002MGbFIAW) |
+
+Package installation is followed by permission assignment, credential configuration
+and authentication. See [Installation](#installation) for the setup steps and the
+scratch-org template. Auth Provider Util uses namespace `lwt` and provides optional
+per-user subject mapping and logging/history. SOAP Util supports the Salesforce
+provisioning example.
+
 ## Components and responsibilities
 
 | Component | Responsibility |
@@ -185,14 +216,14 @@ released installation ID is currently supplied here.
 
 ### 1. Run the current scratch-org installation template
 
-The current `scripts/01_package_dependencies.bat` is a complete development
+The current `scripts/01_full_test_install.bat` is a complete development
 installation template. It creates and selects a scratch org, installs dependencies
 and the pinned provider beta, assigns its listed permissions, installs SOAP Util,
 runs provisioning and opens the org. Run it from the **scripts directory**:
 
 ```powershell
 Set-Location scripts
-.\01_package_dependencies.bat
+.\01_full_test_install.bat
 ```
 
 Review its fixed org alias, Dev Hub/default CLI configuration and package IDs before
@@ -209,14 +240,7 @@ configure credentials manually, and keep optional mapping/logging features disab
 if their utility is absent. Source deployment is an alternative developer workflow;
 it is not required after installing the provider package.
 
-| Managed dependency | Version | Installation ID |
-|---|---|---|
-| Lightweight - Apex Unit Test Util v2 | 2.9.0-1 | `04tP3000002MBWjIAO` |
-| Lightweight - OAuth DPoP Util (`oauth`) | 0.1.0-3 | `04tP3000002MBTVIA4` |
-| Lightweight - REST Util | 0.16.0-1 | `04tP3000002MEWDIA4` |
-| Lightweight - Auth Provider Util v2 (optional) | 0.12.0-1 | `04tP3000000MVUzIAO` |
-
-Install in the order listed: REST Util depends on OAuth DPoP Util. The provider
+Install in the order listed in the [package table](#package-information-and-installation-links): REST Util depends on OAuth DPoP Util. The provider
 and DPoP utility use `oauth` in separate managed packages. The optional Auth Provider
 Util remains in `lwt`. Grant the runtime user the appropriate nonce read/write
 permissions for its shared or per-user scope; resource-response persistence in
@@ -258,7 +282,7 @@ Auth Provider, External/Named Credentials and principal permissions. It uses the
 current org as the target. Install its additional SOAP utility dependency first:
 
 ```powershell
-sf package install --package 04tP3000001HJ8vIAG --wait 30 --security-type AllUsers --target-org jwt-dpop-test
+sf package install --package 04tP3000002MGbFIAW --wait 30 --security-type AllUsers --target-org jwt-dpop-test
 ```
 
 Review [script 13](scripts/13_SOAP_AUTOMATION.apex) before execution. Set `appName`
